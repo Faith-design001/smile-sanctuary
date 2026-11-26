@@ -8,7 +8,7 @@ interface ProgressRailProps {
 
 export function ProgressRail({ chapter, progress, onNavigate }: ProgressRailProps) {
   return (
-    <aside className="progress-rail" aria-label="Journey progress">
+    <aside className="progress-rail" aria-label="Chapter progress">
       <span className="sm-mono rail-count" aria-hidden="true">
         0{Math.min(chapter + 1, CHAPTERS.length)} / 0{CHAPTERS.length}
       </span>

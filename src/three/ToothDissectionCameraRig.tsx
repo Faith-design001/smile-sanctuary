@@ -17,12 +17,14 @@ export function ToothDissectionCameraRig({ enabled }: ToothDissectionCameraRigPr
     const { position, target } = cameraForProgress(dissectionScroll.progress);
     const aspect = height > 0 ? width / height : 1;
 
-    // Wide screens keep the model beside the text; phones stack the panel below.
-    if (width >= 900) target.x += 0.65;
-    else if (width >= 640) target.x += 0.45;
-
-    // Pull back on narrow screens so the ordered layer stack stays in frame.
+    // Keep the full layer stack smaller and fully in frame.
+    position.z *= width >= 900 ? 1.28 : 1.18;
     if (aspect < 0.75) position.z *= 0.75 / aspect;
+
+    // Aim left of the model so it sits in the right-hand stage, beside the text.
+    const halfFovTan = Math.tan((42 * Math.PI) / 360) * aspect;
+    const lateralRatio = Math.min(0.34, halfFovTan * 0.55);
+    target.x = position.x - position.z * lateralRatio;
 
     camera.position.copy(position);
     camera.lookAt(target);

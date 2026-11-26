@@ -13,7 +13,7 @@ export const SMILE_PRESETS: SmilePresetDefinition[] = [
   {
     id: 'natural',
     label: 'Natural',
-    note: 'Soft, balanced and unforced.',
+    note: 'Balanced and understated.',
     brightness: 0.72,
     roughness: 0.34,
     curve: 0,
@@ -21,7 +21,7 @@ export const SMILE_PRESETS: SmilePresetDefinition[] = [
   {
     id: 'bright',
     label: 'Bright',
-    note: 'A brighter illustrative finish.',
+    note: 'Brighter sample finish.',
     brightness: 0.94,
     roughness: 0.2,
     curve: 0.02,
@@ -29,7 +29,7 @@ export const SMILE_PRESETS: SmilePresetDefinition[] = [
   {
     id: 'refined',
     label: 'Refined',
-    note: 'Slightly longer, more aligned contour.',
+    note: 'Longer, more even shape.',
     brightness: 0.84,
     roughness: 0.16,
     curve: 0.06,

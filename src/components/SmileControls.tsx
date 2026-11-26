@@ -51,11 +51,11 @@ export function SmileControls({ onClose }: SmileControlsProps) {
   const brightnessPercent = Math.round(brightness * 100);
 
   return (
-    <aside className="side-panel smile-panel" aria-label="Smile Atelier controls">
+    <aside className="side-panel smile-panel" aria-label="Smile atelier controls">
       <header className="panel-header">
         <div>
-          <p className="sm-caps panel-kicker">Smile Atelier</p>
-          <h2 className="panel-title">Design a smile</h2>
+          <p className="sm-caps panel-kicker">Smile atelier</p>
+          <h2 className="panel-title">Design a sample smile</h2>
         </div>
         <button
           type="button"
@@ -69,8 +69,8 @@ export function SmileControls({ onClose }: SmileControlsProps) {
 
       <div className="panel-body">
         <dl className="smile-summary" aria-label="Current smile settings">
-          <SummaryItem label="Style" value={activePreset?.label ?? 'Natural'} />
-          <SummaryItem label="Finish" value={`${brightnessPercent}%`} />
+          <SummaryItem label="Preset" value={activePreset?.label ?? 'Natural'} />
+          <SummaryItem label="Brightness" value={`${brightnessPercent}%`} />
           <SummaryItem label="Shape" value={activeShape?.label ?? 'Soft'} />
         </dl>
 
@@ -89,7 +89,7 @@ export function SmileControls({ onClose }: SmileControlsProps) {
                   track('smile_preset_selected', { preset: item.id });
                 }}
               >
-                {item.label.toUpperCase()}
+                {item.label}
               </button>
             ))}
           </div>
@@ -97,7 +97,7 @@ export function SmileControls({ onClose }: SmileControlsProps) {
         </fieldset>
 
         <fieldset className="control-group smile-section">
-          <ControlLegend step="02">Finish</ControlLegend>
+          <ControlLegend step="02">Brightness</ControlLegend>
           <input
             id="brightness"
             className="brightness-range"
@@ -106,7 +106,7 @@ export function SmileControls({ onClose }: SmileControlsProps) {
             max={1}
             step={0.01}
             value={brightness}
-            aria-label="Tooth brightness"
+            aria-label="Smile brightness"
             onChange={(event) => {
               const value = Number(event.target.value);
               setBrightness(value);
@@ -132,7 +132,7 @@ export function SmileControls({ onClose }: SmileControlsProps) {
                   track('smile_shape_changed', { shape: item.id });
                 }}
               >
-                {item.label.toUpperCase()}
+                {item.label}
               </button>
             ))}
           </div>
@@ -149,7 +149,7 @@ export function SmileControls({ onClose }: SmileControlsProps) {
               track('smile_comparison_enabled', { enabled: !comparing });
             }}
           >
-            {comparing ? 'SHOW SINGLE SMILE' : 'COMPARE ORIGINAL'}
+            {comparing ? 'SHOW ONE SMILE' : 'COMPARE WITH ORIGINAL'}
           </button>
           <button type="button" className="sm-pill" onClick={resetSmile}>
             RESET
@@ -157,7 +157,7 @@ export function SmileControls({ onClose }: SmileControlsProps) {
         </fieldset>
 
         <p className="detail-disclaimer sm-mono">
-          Illustrative sample model only. No clinical prediction or diagnosis is made.
+          Sample model only. This does not diagnose or predict a result.
         </p>
       </div>
     </aside>

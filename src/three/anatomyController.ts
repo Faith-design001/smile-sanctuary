@@ -17,13 +17,13 @@ export interface DissectionStep {
 }
 
 export const DISSECTION_STEPS: DissectionStep[] = [
-  { stage: 'ASSEMBLED', label: 'Assembled', caption: 'Complete maxillary first molar', progress: 0 },
-  { stage: 'ENAMEL_REVEAL', label: 'Enamel', caption: 'Crown surface and dentin beneath', progress: 0.14 },
-  { stage: 'CROWN_DISSECTION', label: 'Crown', caption: 'Enamel, dentin and junction separate', progress: 0.28 },
-  { stage: 'PULP_REVEAL', label: 'Pulp', caption: 'Chamber, horns and neurovascular tissue', progress: 0.43 },
+  { stage: 'ASSEMBLED', label: 'Assembled', caption: 'Complete first molar', progress: 0 },
+  { stage: 'ENAMEL_REVEAL', label: 'Enamel', caption: 'Outer layer of the crown', progress: 0.14 },
+  { stage: 'CROWN_DISSECTION', label: 'Crown', caption: 'Enamel and dentin open', progress: 0.28 },
+  { stage: 'PULP_REVEAL', label: 'Pulp', caption: 'Pulp chamber and soft tissue', progress: 0.43 },
   { stage: 'ROOT_DISSECTION', label: 'Roots', caption: 'Three roots and four canals', progress: 0.57 },
   { stage: 'PERIODONTAL_REVEAL', label: 'Support', caption: 'Cementum, ligament and bone', progress: 0.72 },
-  { stage: 'FULL_EXPLODED', label: 'Exploded', caption: 'Full authored anatomy view', progress: 1 },
+  { stage: 'FULL_EXPLODED', label: 'Open layers', caption: 'All layers open for study', progress: 1 },
 ];
 
 const PROGRESS_BY_STAGE: Record<DissectionStage, number> = {

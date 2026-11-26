@@ -19,7 +19,7 @@ export function ModeSwitcher({ className = '' }: ModeSwitcherProps) {
     <div
       className={`mode-switcher ${className}`.trim()}
       role="group"
-      aria-label="Experience mode"
+      aria-label="View mode"
     >
       {(['space', 'page'] as const).map((value) => (
         <button

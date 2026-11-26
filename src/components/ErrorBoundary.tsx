@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="error-veil" role="alert">
           <p className="sm-caps">Smile Sanctuary</p>
-          <p>Preparing the written experience…</p>
+          <p>The 3D view could not load. Opening the written edition…</p>
         </div>
       );
     }

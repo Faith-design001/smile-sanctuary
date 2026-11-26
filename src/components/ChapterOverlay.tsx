@@ -10,7 +10,7 @@ interface ChapterOverlayProps {
   onRestart: () => void;
 }
 
-/** One chapter's copy and actions, with the incisor dissection isolated to 05/06. */
+/** One chapter's copy and actions, with the first molar dissection isolated to 05/06. */
 export function ChapterOverlay({
   chapter,
   index,
@@ -40,17 +40,17 @@ export function ChapterOverlay({
               className="sm-pill chapter-cta chapter-cta-secondary"
               onClick={onOpenAtelier}
             >
-              SMILE ATELIER <span aria-hidden="true">→</span>
+              OPEN SMILE ATELIER <span aria-hidden="true">→</span>
             </button>
           </div>
 
           <p className="sm-mono scroll-hint" aria-hidden="true">
-            SCROLL TO TRAVEL ↓
+            SCROLL TO CONTINUE ↓
           </p>
         </div>
 
-        <aside className="landing-hero-aside" aria-label="Sanctuary guide">
-          <p className="sm-caps">What you'll find</p>
+        <aside className="landing-hero-aside" aria-label="Quick guide">
+          <p className="sm-caps">What you can do</p>
           <ol className="landing-guide-list">
             <li>
               <span className="sm-mono">01</span>
@@ -59,12 +59,12 @@ export function ChapterOverlay({
             </li>
             <li>
               <span className="sm-mono">02</span>
-              <span>Compare smile presets</span>
-              <span className="sm-mono">4 presets</span>
+              <span>Compare presets</span>
+              <span className="sm-mono">3 presets</span>
             </li>
             <li>
               <span className="sm-mono">03</span>
-              <span>Travel by scrolling</span>
+              <span>Move through chapters</span>
               <span className="sm-mono">6 chapters</span>
             </li>
           </ol>
@@ -88,18 +88,18 @@ export function ChapterOverlay({
     return (
       <div className="chapter-content chapter-content-tooth-dissection">
         <div className="tooth-dissection-layout">
-          <div className="dissection-stage" aria-hidden="true">
-            <p className="dissection-stage-caption sm-mono">
-              {index === 4
-                ? 'REAL-TIME 3D · SCROLL TO DISSECT / REASSEMBLE'
-                : 'COMPLETE VIEW · SCROLL UP TO REASSEMBLE'}
-            </p>
-          </div>
           {activeChapterIndex === index ? (
             <DissectionPanel actions={actions} />
           ) : (
             <div className="dissection-panel-placeholder" aria-hidden="true" />
           )}
+          <div className="dissection-stage" aria-hidden="true">
+            <p className="dissection-stage-caption sm-mono">
+              {index === 4
+                ? '3D MODEL · SCROLL DOWN TO OPEN LAYERS · SCROLL UP TO CLOSE'
+                : 'ALL LAYERS OPEN · SCROLL UP TO CLOSE'}
+            </p>
+          </div>
         </div>
       </div>
     );

@@ -462,17 +462,20 @@ button:disabled {
 }
 .tooth-dissection-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+  grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-4);
 }
 .dissection-stage {
   position: sticky;
   top: calc(var(--topbar-h) + var(--space-4));
-  height: min(72vh, 44rem);
+  justify-self: end;
+  width: 100%;
+  max-width: 38rem;
+  height: min(58vh, 32rem);
   overflow: hidden;
   border: var(--hairline) solid var(--color-line);
-  background: radial-gradient(circle at 45% 45%, rgb(30 40 44 / 0.28), transparent 68%);
+  background: radial-gradient(circle at 55% 45%, rgb(30 40 44 / 0.28), transparent 68%);
   pointer-events: none;
 }
 .dissection-stage-caption {
@@ -1768,11 +1771,11 @@ button:disabled {
     min-height: 100dvh;
   }
   .tooth-dissection-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+    grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr);
     gap: var(--space-3);
   }
   .dissection-stage {
-    height: min(56vh, 34rem);
+    height: min(52vh, 28rem);
   }
   .dissection-panel {
     max-width: none;

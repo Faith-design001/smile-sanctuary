@@ -88,13 +88,13 @@ const INITIAL_EXPANDED = Object.fromEntries(
 
 const VIEWS: Array<{ id: AnatomyViewMode; label: string; note: string }> = [
   { id: 'normal', label: 'NORMAL', note: 'Realistic materials' },
-  { id: 'exploded', label: 'EXPLODED', note: 'Authored separation' },
-  { id: 'cutaway', label: 'CUTAWAY', note: 'Sectioned surface' },
-  { id: 'xray', label: 'X-RAY', note: 'Internal anatomy' },
-  { id: 'microscopic', label: 'MICRO', note: 'Magnified study' },
+  { id: 'exploded', label: 'OPEN LAYERS', note: 'Layers separated for study' },
+  { id: 'cutaway', label: 'CUTAWAY', note: 'Inside view' },
+  { id: 'xray', label: 'X-RAY', note: 'See internal structures' },
+  { id: 'microscopic', label: 'MAGNIFY', note: 'Magnified study view' },
 ];
 
-/** The four scientific modes exposed in the top viewing-mode bar. */
+/** The four viewing modes exposed in the top viewing-mode bar. */
 const TOP_VIEW_IDS: AnatomyViewMode[] = ['normal', 'exploded', 'xray', 'microscopic'];
 
 type MobileTab = 'explore' | 'details' | 'controls';
@@ -129,7 +129,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
 
   const currentStep = useMemo(() => {
     if (dissectionStage === 'REASSEMBLING') {
-      return { stage: dissectionStage, label: 'Reassembling', caption: 'Returning to the authored anatomy', progress: dissectionProgress };
+      return { stage: dissectionStage, label: 'Closing layers', caption: 'Returning the layers to their starting positions', progress: dissectionProgress };
     }
     return DISSECTION_STEPS.reduce((closest, step) =>
       Math.abs(step.progress - dissectionProgress) < Math.abs(closest.progress - dissectionProgress)
@@ -216,7 +216,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
               <span className="structure-swatch" style={{ backgroundColor: item.color }} aria-hidden="true" />
               <span className="structure-name">{item.name}</span>
               <span className="sm-mono structure-index">
-                {hidden ? 'HIDDEN' : isolated ? 'ISO' : String(index).padStart(2, '0')}
+                {hidden ? 'HIDDEN' : isolated ? 'ISOLATED' : String(index).padStart(2, '0')}
               </span>
             </button>
             <div className="leaf-actions">
@@ -264,7 +264,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
 
   return (
     <div className="anatomy-lab" data-mobile-tab={mobileTab}>
-      <div className="lab-viewbar lab-panel" role="group" aria-label="Anatomy lab viewing modes">
+      <div className="lab-viewbar lab-panel" role="group" aria-label="Anatomy viewing modes">
         <span className="sm-caps viewbar-label">VIEW</span>
         {TOP_VIEW_IDS.map((id) => {
           const view = VIEWS.find((item) => item.id === id)!;
@@ -285,15 +285,15 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
       </div>
 
       <p className="lab-hint sm-caps" aria-hidden="true">
-        Drag to orbit · Scroll to zoom · Click a structure to inspect
+        Drag to rotate · Scroll to zoom · Select a structure to learn more
       </p>
 
-      <aside className="anatomy-left lab-panel" aria-label="Anatomy structure hierarchy">
+      <aside className="anatomy-left lab-panel" aria-label="Anatomy structures">
         <header className="panel-header">
           <div>
-            <p className="sm-caps panel-kicker">Anatomy Lab / Explorer</p>
-            <h2 className="panel-title">ToothRoot</h2>
-            <p className="panel-subtitle sm-mono">MAXILLARY FIRST MOLAR · {ANATOMY.length} STRUCTURES</p>
+            <p className="sm-caps panel-kicker">Anatomy lab / Structures</p>
+            <h2 className="panel-title">First molar</h2>
+            <p className="panel-subtitle sm-mono">FIRST MOLAR · {ANATOMY.length} STRUCTURES</p>
           </div>
           <button
             type="button"
@@ -314,7 +314,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
             SHOW ALL
           </button>
           <button type="button" className="sm-pill" onClick={handleReset}>
-            RESTORE COMPLETE TOOTH
+            RESET ANATOMY
           </button>
         </div>
       </aside>
@@ -338,7 +338,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
                 track('anatomy_microscopic_entered', { enabled: next === 'microscopic', structure: definition.id });
               }}
             >
-              {viewMode === 'microscopic' ? 'RETURN' : 'MAGNIFY'}
+              {viewMode === 'microscopic' ? 'BACK TO MODEL' : 'MAGNIFY'}
             </button>
           )}
         </header>
@@ -352,15 +352,15 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
 
               <dl className="detail-facts">
                 <div>
-                  <dt className="sm-caps">Function</dt>
+                  <dt className="sm-caps">What it does</dt>
                   <dd>{definition.function}</dd>
                 </div>
                 <div>
-                  <dt className="sm-caps">Location</dt>
+                  <dt className="sm-caps">Where it is</dt>
                   <dd>{definition.location}</dd>
                 </div>
                 <div>
-                  <dt className="sm-caps">Relationships</dt>
+                  <dt className="sm-caps">Nearby structures</dt>
                   <dd>{definition.relationships}</dd>
                 </div>
                 {definition.variation && (
@@ -373,7 +373,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
 
               {definition.microscopicAsset && (
                 <p className="detail-note sm-mono">
-                  MICROSCOPIC VIEW IS A MAGNIFIED EDUCATIONAL REPRESENTATION, NOT FULL-SCALE ANATOMY.
+                  MAGNIFIED VIEW IS A SIMPLIFIED EDUCATIONAL IMAGE, NOT FULL-SCALE ANATOMY.
                 </p>
               )}
 
@@ -392,25 +392,25 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
                   aria-pressed={isIsolated}
                   onClick={() => isolateStructure(isIsolated ? null : definition.id)}
                 >
-                  {isIsolated ? 'UNISOLATE' : 'ISOLATE'}
+                  {isIsolated ? 'STOP ISOLATING' : 'ISOLATE'}
                 </button>
               </div>
             </>
           ) : (
             <p className="detail-empty">
-              Select a structure in the hierarchy or click the tooth. The model highlights it, dims
-              unrelated structures and moves the camera toward it.
+              Select a structure in the list or click the tooth. The model highlights it, dims the
+              others and moves the view closer.
             </p>
           )}
 
           <p className="detail-disclaimer sm-mono">
-            Educational illustration only — not for diagnosis. This is a procedural teaching model,
-            not a validated clinical asset. Colour highlights are explanatory cues, not simulations.
+            Educational illustration only. Not for diagnosis or treatment. Colors and pulses explain
+            the model; they do not show real body processes.
           </p>
         </div>
       </aside>
 
-      <footer className="anatomy-dock lab-panel" aria-label="Dissection and visualization controls">
+      <footer className="anatomy-dock lab-panel" aria-label="Anatomy view controls">
         <div className="dock-row dock-timeline">
           <div className="timeline-head">
             <span className="sm-caps timeline-stage">{currentStep.label}</span>
@@ -425,7 +425,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
               step={1}
               value={Math.round(dissectionProgress * 100)}
               onChange={(event) => setDissectionProgress(Number(event.target.value) / 100)}
-              aria-label="Anatomical dissection timeline"
+              aria-label="Layer timeline"
               aria-valuetext={`${currentStep.label}, ${Math.round(dissectionProgress * 100)} percent`}
             />
             <div className="timeline-ticks" aria-hidden="true">
@@ -434,7 +434,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
               ))}
             </div>
           </div>
-          <div className="timeline-steps" role="group" aria-label="Dissection stages">
+          <div className="timeline-steps" role="group" aria-label="Layer stages">
             {DISSECTION_STEPS.map((step) => (
               <button
                 key={step.stage}
@@ -456,7 +456,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
             className="sm-pill"
             aria-pressed={autoRotate}
             onClick={handleRotateToggle}
-            title="Continuously orbit the camera around the tooth"
+            title="Rotate the model continuously"
           >
             ROTATE
           </button>
@@ -465,16 +465,16 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
             className="sm-pill"
             aria-pressed={viewMode === 'exploded'}
             onClick={() => toggleView('exploded')}
-            title="Separate the anatomical layers"
+            title="Open the tooth layers"
           >
-            EXPLODE
+            OPEN LAYERS
           </button>
           <button
             type="button"
             className="sm-pill"
             aria-pressed={viewMode === 'cutaway'}
             onClick={() => toggleView('cutaway')}
-            title="Section the surface to reveal internal anatomy"
+            title="Cut the surface to see inside"
           >
             CUTAWAY
           </button>
@@ -483,7 +483,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
             className="sm-pill"
             aria-pressed={viewMode === 'xray'}
             onClick={() => toggleView('xray')}
-            title="Make dense structures transparent"
+            title="See dense structures as transparent"
           >
             X-RAY
           </button>
@@ -492,18 +492,18 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
             className="sm-pill"
             aria-pressed={viewMode === 'microscopic'}
             onClick={() => toggleView('microscopic')}
-            title="Show a magnified educational study view"
+            title="Show a magnified study view"
           >
-            MICROSCOPE
+            MAGNIFY
           </button>
-          <button type="button" className="sm-pill" onClick={handleReset} title="Reset anatomy, camera and controls">
+          <button type="button" className="sm-pill" onClick={handleReset} title="Reset the anatomy, camera and controls">
             RESET
           </button>
         </div>
 
-        <div className="dock-row dock-secondary" role="group" aria-label="Dissection playback">
+        <div className="dock-row dock-secondary" role="group" aria-label="Layer playback">
           <button type="button" className="sm-pill" onClick={playFullSequence}>PLAY SEQUENCE</button>
-          <button type="button" className="sm-pill" onClick={reassembleTooth}>REASSEMBLE</button>
+          <button type="button" className="sm-pill" onClick={reassembleTooth}>CLOSE LAYERS</button>
           <button type="button" className="sm-pill" onClick={requestCameraReset}>RESET CAMERA</button>
           <button
             type="button"
@@ -511,7 +511,7 @@ export function AnatomyPanel({ onClose }: AnatomyPanelProps) {
             aria-pressed={ambient && !reducedMotion}
             disabled={reducedMotion}
             onClick={toggleAmbient}
-            title={reducedMotion ? 'Reduced motion is enabled in your system settings' : 'Toggle explanatory pulses'}
+            title={reducedMotion ? 'Reduced motion is enabled in your system settings' : 'Turn explanatory pulses on or off'}
           >
             MOTION
           </button>

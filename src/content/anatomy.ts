@@ -2,20 +2,17 @@ import type { AnatomyDefinition } from '../types';
 
 /**
  * Educational copy is stored separately from geometry so it can be reviewed
- * by a dental professional without touching the 3D scene.
- * This is not diagnostic or clinical guidance.
+ * without touching the 3D scene. This is not diagnosis or treatment advice.
  */
 export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'enamel',
     name: 'Enamel',
-    scientificName: 'Enamelum',
-    description:
-      'The highly mineralized outer covering of the anatomical crown. In this model it follows four cusps, a central fossa and the principal developmental grooves.',
-    function: 'Protects the crown from wear and provides a smooth, reflective occlusal surface.',
-    location: 'Covers the crown from the cusps to the cervical margin; it does not extend over the roots.',
-    relationships: 'Overlies dentin along the scalloped enamel–dentin junction and meets gingiva at the cervical region.',
-    variation: 'A small cusp of Carabelli may be present on the mesiolingual cusp; it is not modelled in this simplification.',
+    description: 'Hard outer layer of the crown. This model shows four cusps and the grooves between them.',
+    function: 'Protects the crown as you bite and chew.',
+    location: 'Covers the crown and stops near the gum line.',
+    relationships: 'Sits over the dentin and meets the gum at the neck of the tooth.',
+    variation: 'Some first molars have a small extra cusp. This model does not show it.',
     meshNames: ['Enamel'],
     color: '#e4dfda',
     cameraTarget: [0, 1.4, 0],
@@ -26,12 +23,10 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'dentin',
     name: 'Dentin',
-    scientificName: 'Dentinum',
-    description:
-      'The mineralized tissue forming the bulk of the tooth. Crown dentin sits beneath enamel; root dentin lies beneath cementum.',
-    function: 'Supports the overlying hard tissues and forms the bulk of the crown and root structure.',
-    location: 'Extends from beneath the cusps through the crown and into each of the three roots.',
-    relationships: 'Bound externally by enamel or cementum and internally by the pulp chamber and root canals.',
+    description: 'Ivory-colored tissue that makes up most of the tooth.',
+    function: 'Gives the crown and roots their shape and strength.',
+    location: 'Under the enamel in the crown and under the cementum on the roots.',
+    relationships: 'Surrounds the pulp and is covered by enamel or cementum.',
     meshNames: [
       'Crown_Dentin',
       'Mesiobuccal_Root_Dentin',
@@ -47,12 +42,10 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'cementum',
     name: 'Cementum',
-    scientificName: 'Cementum',
-    description:
-      'A mineralized tissue covering the external root surfaces. It is thinner and less translucent than enamel and is continuous with the periodontal attachment.',
-    function: 'Provides the attachment surface for periodontal ligament fibres.',
-    location: 'Covers the cervical third to apex of all three roots.',
-    relationships: 'Lies external to root dentin and is separated from alveolar bone by the periodontal ligament.',
+    description: 'Thin layer that covers the outside of the roots.',
+    function: 'Gives the supporting fibers a place to attach.',
+    location: 'Covers all three roots, from near the crown to the root tips.',
+    relationships: 'Sits outside root dentin and under the periodontal ligament.',
     meshNames: ['Cementum_Mesiobuccal', 'Cementum_Distobuccal', 'Cementum_Palatal'],
     color: '#bdb4a3',
     cameraTarget: [0, -1.05, 0],
@@ -62,13 +55,11 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'edj',
     name: 'Enamel–dentin junction',
-    scientificName: 'Junctio enamelo-dentinalis',
-    description:
-      'The scalloped interface where enamel meets dentin. Its geometry is revealed here as a distinct surface rather than a decorative wireframe.',
-    function: 'Anchors enamel to dentin and helps distribute occlusal load across the crown.',
-    location: 'Follows the internal crown contour, just deep to the external enamel surface.',
-    relationships: 'Separates enamel from crown dentin and mirrors the cusp and groove pattern of the crown.',
-    variation: 'The degree of scalloping varies between teeth and between cuspal and cervical regions.',
+    description: 'The boundary where enamel meets dentin.',
+    function: 'Shows where the two crown tissues join.',
+    location: 'Just under the enamel, following the crown’s inner contour.',
+    relationships: 'Separates enamel from the dentin beneath it.',
+    variation: 'The boundary is not perfectly straight. Its shape varies between teeth.',
     meshNames: ['Enamel_Dentin_Junction'],
     color: '#9fd8cf',
     cameraTarget: [0, 1.05, 0],
@@ -78,12 +69,10 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'pulp-chamber',
     name: 'Pulp chamber',
-    scientificName: 'Camera pulpis',
-    description:
-      'The central soft-tissue space within the crown. It is shown as a rounded chamber that narrows into the root canals.',
-    function: 'Forms the central cavity that contains the soft-tissue contents of the crown.',
-    location: 'Centred within the crown, with its floor opening toward the three roots.',
-    relationships: 'Surrounded by dentin and continuous with the pulp horns coronally and root canals apically.',
+    description: 'The central space in the crown that holds soft tissue.',
+    function: 'Holds the tooth’s nerves and blood vessels.',
+    location: 'In the center of the crown, above the roots.',
+    relationships: 'Surrounded by dentin and continuous with the root canals.',
     meshNames: ['Pulp_Chamber'],
     color: '#2f9c95',
     cameraTarget: [0, 0.95, 0],
@@ -94,13 +83,11 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'pulp-horns',
     name: 'Pulp horns',
-    scientificName: 'Cornua pulpis',
-    description:
-      'Projections of the pulp chamber that extend toward the cusps. Each horn follows the internal shape of its corresponding cusp.',
-    function: 'Carry pulp tissue into the cuspal regions of the crown.',
-    location: 'Four extensions rising from the pulp chamber toward the mesiobuccal, distobuccal, mesiolingual and distolingual cusps.',
-    relationships: 'Continuous with the pulp chamber and separated from the cusp tips by a layer of dentin.',
-    variation: 'Horn length reflects cusp height; the mesiolingual horn is usually the most prominent on this tooth.',
+    description: 'Small extensions of the pulp chamber that point toward the cusps.',
+    function: 'Carry pulp tissue into the cusps.',
+    location: 'Four extensions rising from the pulp chamber toward the cusps.',
+    relationships: 'Join the pulp chamber and sit under a layer of dentin.',
+    variation: 'Horn length varies with cusp height.',
     meshNames: ['Pulp_Horns'],
     color: '#58b8ae',
     cameraTarget: [0, 1.2, 0],
@@ -110,13 +97,11 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'root-canals',
     name: 'Root canals',
-    scientificName: 'Canales radiculares',
-    description:
-      'Narrow passages through the roots connecting the pulp chamber to the apical region. This model shows four canals: two in the mesiobuccal root and one in each of the other roots.',
-    function: 'Provide a protected route for nerves and vessels between the pulp and periapical tissues.',
-    location: 'Within the dentin of the mesiobuccal, distobuccal and palatal roots.',
-    relationships: 'Open coronally into the pulp chamber and terminate near the apical foramen of each root.',
-    variation: 'Canal number and configuration vary; a second mesiobuccal canal is common but is not always present or visible.',
+    description: 'Narrow channels that run through the roots.',
+    function: 'Carry nerves and blood vessels between the pulp and the root tips.',
+    location: 'Inside the dentin of the three roots.',
+    relationships: 'Start at the pulp chamber and end near the root tips.',
+    variation: 'This model shows four canals: two in one root and one in each of the other roots. Real teeth vary.',
     meshNames: ['Root_Canal_MB1', 'Root_Canal_MB2', 'Root_Canal_DB', 'Root_Canal_P'],
     color: '#7fc9bf',
     cameraTarget: [0, -0.65, 0],
@@ -126,12 +111,10 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'pulp-tissue',
     name: 'Pulp connective tissue',
-    scientificName: 'Textus connectivus pulpis',
-    description:
-      'The soft connective tissue filling the pulp chamber and canals. It is rendered translucent so the courses of nerves and vessels remain visible.',
-    function: 'Fills the pulp chamber, horns and canals as the soft-tissue content of the tooth.',
-    location: 'Fills the pulp chamber, pulp horns and root canals.',
-    relationships: 'Enclosed by dentin and traversed by nerves and blood vessels.',
+    description: 'Soft tissue that fills the pulp chamber and canals.',
+    function: 'Fills the space around the tooth’s nerves and blood vessels.',
+    location: 'In the pulp chamber, pulp horns and root canals.',
+    relationships: 'Surrounded by dentin, with nerves and vessels running through it.',
     meshNames: ['Pulp_Connective_Tissue', 'Pulp_Tissue_MB1', 'Pulp_Tissue_MB2', 'Pulp_Tissue_DB', 'Pulp_Tissue_P'],
     color: '#69aaa3',
     cameraTarget: [0, 0.4, 0],
@@ -142,12 +125,10 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'nerves',
     name: 'Nerve pathways',
-    scientificName: 'Fasciculi nervosi',
-    description:
-      'Fine neural pathways travelling through the pulp chamber and root canals. Colour is an explanatory cue, not a simulation of nerve activity.',
-    function: 'Form fine neural pathways within the pulp chamber and root canals.',
-    location: 'Within the pulp tissue of the chamber and all root canals.',
-    relationships: 'Run alongside blood vessels and enter through the apical foramina.',
+    description: 'Fine nerve routes inside the pulp.',
+    function: 'Show how nerves travel through the tooth.',
+    location: 'In the pulp chamber and root canals.',
+    relationships: 'Run beside blood vessels and enter near the root tips.',
     meshNames: ['Nerve_MB1', 'Nerve_MB2', 'Nerve_DB', 'Nerve_P'],
     color: '#2f9c95',
     cameraTarget: [0, -0.35, 0],
@@ -157,13 +138,11 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'blood-vessels',
     name: 'Blood vessels',
-    scientificName: 'Vasa sanguinea',
-    description:
-      'Arterial and venous paths entering through the apical region and branching into the pulp. Different diameters and colours distinguish the two pathways.',
-    function: 'Form arterial and venous pathways within the pulp chamber and root canals.',
-    location: 'Within the pulp tissue, following the root canals into the chamber.',
-    relationships: 'Enter near the apical foramina beside nerves and branch into the pulp horns.',
-    variation: 'The branching shown is schematic; vascular patterns differ between individuals and teeth.',
+    description: 'Small vessels that carry blood into the pulp.',
+    function: 'Show the blood routes through the tooth.',
+    location: 'Enter near the root tips and branch into the pulp.',
+    relationships: 'Run beside the nerves inside the canals.',
+    variation: 'The branching is simplified. Real patterns vary.',
     meshNames: [
       'Artery_MB1', 'Vein_MB1', 'Artery_MB2', 'Vein_MB2',
       'Artery_DB', 'Vein_DB', 'Artery_P', 'Vein_P',
@@ -176,12 +155,10 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'pdl',
     name: 'Periodontal ligament',
-    scientificName: 'Ligamentum periodontale',
-    description:
-      'A fibrous connective tissue layer between cementum and alveolar bone. The fibres are arranged radially around each root to show the suspensory relationship.',
-    function: 'Suspends the tooth, absorbs load and maintains the attachment to bone.',
-    location: 'Surrounds each root between the cementum surface and the socket wall.',
-    relationships: 'Attached to cementum on the tooth side and to alveolar bone on the socket side.',
+    description: 'Fibrous tissue that holds the root in the socket.',
+    function: 'Shows how the root attaches to bone.',
+    location: 'Between the cementum and the bone around the root.',
+    relationships: 'Attaches to cementum on the tooth side and bone on the other side.',
     meshNames: ['PDL_Fibers'],
     color: '#8fb7ae',
     cameraTarget: [0, -1.1, 0],
@@ -192,12 +169,10 @@ export const ANATOMY: AnatomyDefinition[] = [
   {
     id: 'alveolar-bone',
     name: 'Alveolar bone',
-    scientificName: 'Os alveolare',
-    description:
-      'The bone forming the tooth socket. A cortical shell is shown with an internal trabecular lattice so both components can be identified.',
-    function: 'Provides structural support and houses the tooth socket.',
-    location: 'Surrounds the roots of the maxillary first molar.',
-    relationships: 'Separated from cementum by the periodontal ligament and covered coronally by gingiva.',
+    description: 'Bone that forms the socket around the roots.',
+    function: 'Holds and supports the tooth.',
+    location: 'Around the roots of the first molar.',
+    relationships: 'Separated from cementum by the periodontal ligament.',
     meshNames: ['Alveolar_Bone_Cortical', 'Alveolar_Bone_Trabecular'],
     color: '#7d7a70',
     cameraTarget: [0, -0.85, 0],

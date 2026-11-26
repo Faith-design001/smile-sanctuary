@@ -8,9 +8,9 @@ const structuredData = {
   '@type': 'CreativeWork',
   name: 'Smile Sanctuary',
   description:
-    'An interactive portfolio experience exploring dental anatomy and illustrative smile design.',
-  genre: 'Interactive 3D education',
-  audience: 'Portfolio reviewers, designers and curious explorers',
+    'An educational guide to dental anatomy and sample smile design. Explore a first molar in 3D and try three smile presets.',
+  genre: 'Educational 3D model',
+  audience: 'Learners, designers and portfolio reviewers',
 };
 
 /** Complete, crawlable written experience. Loads no WebGL bundle. */
@@ -31,12 +31,11 @@ export function PageExperience() {
         <div className="page-hero-grid">
           <div className="page-hero-copy">
             <p className="sm-caps page-eyebrow">Written edition / Educational study</p>
-            <h1>Keep the learner at the core.</h1>
+            <h1>Learn dental anatomy, one layer at a time.</h1>
             <p className="page-lead">
               Smile Sanctuary is a calm guide to dental anatomy and illustrative smile design.
-              Study a first molar layer by layer, explore twelve structures, then try simple smile
-              presets. Everything here is for learning and portfolio review, not diagnosis or
-              treatment.
+              Study a first molar layer by layer, explore 12 structures, then try three smile
+              presets. Use it for learning and portfolio review, not for diagnosis or treatment.
             </p>
             <div className="page-hero-actions">
               <a className="sm-pill page-hero-cta" href="#arrival">
@@ -51,7 +50,7 @@ export function PageExperience() {
           <div
             className="page-hero-visual"
             role="img"
-            aria-label="Illustrated tooth showing the crown, pulp and three roots"
+            aria-label="Illustrated first molar showing the crown, pulp and three roots"
           >
             <div className="page-tooth" aria-hidden="true">
               <div className="page-tooth-crown" />
@@ -65,7 +64,7 @@ export function PageExperience() {
               <span className="page-visual-chip sm-mono">PULP</span>
               <span className="page-visual-chip sm-mono">ROOTS</span>
             </div>
-            <p className="page-visual-caption sm-mono">EDUCATIONAL 3D STUDY · FDI 16 MOLAR</p>
+            <p className="page-visual-caption sm-mono">EDUCATIONAL 3D STUDY · FIRST MOLAR</p>
           </div>
         </div>
       </header>
@@ -91,8 +90,8 @@ export function PageExperience() {
           </article>
           <article>
             <p className="sm-caps">03 / Design</p>
-            <h2>4 presets</h2>
-            <p>Illustrative shapes and brightness controls, with no clinical promises.</p>
+            <h2>3 presets</h2>
+            <p>Compare three sample finishes and change brightness and tooth shape.</p>
           </article>
         </section>
 
@@ -100,8 +99,8 @@ export function PageExperience() {
           <div className="page-split-intro">
             <h2 className="sm-caps" id="arrival-title">The journey / Six chapters</h2>
             <p>
-              Six short chapters move from a quiet setting to the anatomy lab and the smile atelier.
-              Each one changes the focus, not the pace.
+              Six short chapters move from a calm setting to the anatomy lab and the smile atelier.
+              Each chapter focuses on one idea.
             </p>
           </div>
           <ol className="chapter-list">
@@ -117,12 +116,12 @@ export function PageExperience() {
 
         <section className="page-section page-split" id="anatomy" aria-labelledby="anatomy-title">
           <div className="page-split-intro">
-            <h2 className="sm-caps" id="anatomy-title">Anatomy lab / A permanent first molar</h2>
+            <h2 className="sm-caps" id="anatomy-title">Anatomy lab / First molar</h2>
             <p>
-              The centerpiece is a first molar with a four-cusped crown, three roots and an internal
-              pulp system. Each structure is shown on its own with a short description, its location
-              and how it relates to nearby parts. In SPACE mode you can dissect, rebuild, isolate,
-              section, view as X-ray and magnify.
+              The model shows a first molar with four cusps, three roots and an internal pulp system.
+              Select any of the 12 structures to read a short note about its role, location and links
+              to nearby parts. In SPACE mode you can open and close layers, isolate a structure, cut
+              away the surface, see an X-ray and magnify the view.
             </p>
           </div>
           <div className="page-split-body">
@@ -138,13 +137,13 @@ export function PageExperience() {
                   </h3>
                   <p>{item.description}</p>
                   <p>
-                    <strong>Role:</strong> {item.function}
+                    <strong>What it does:</strong> {item.function}
                   </p>
                   <p>
                     <strong>Location:</strong> {item.location}
                   </p>
                   <p>
-                    <strong>Relationships:</strong> {item.relationships}
+                    <strong>Nearby structures:</strong> {item.relationships}
                   </p>
                   {item.variation && (
                     <p>
@@ -155,21 +154,20 @@ export function PageExperience() {
               ))}
             </ol>
             <p className="page-note sm-mono">
-              EDUCATIONAL ILLUSTRATION ONLY — NOT FOR DIAGNOSIS. Magnified views are labelled
-              educational representations. Travelling pulses and nerve highlights are explanatory
-              cues, not simulations of blood flow or nerve impulses. Geometry and descriptions
-              require review by a qualified dental professional.
+              Educational illustration only. Not for diagnosis or treatment. Magnified views are
+              simplified. Colors and pulses explain the model; they do not show real blood flow or
+              nerve activity.
             </p>
           </div>
         </section>
 
         <section className="page-section page-split" id="atelier" aria-labelledby="atelier-title">
           <div className="page-split-intro">
-            <h2 className="sm-caps" id="atelier-title">Smile atelier / Illustrative design</h2>
+            <h2 className="sm-caps" id="atelier-title">Smile atelier / Sample design</h2>
             <p>
-              The smile configurator uses a sample model. Compare presets, adjust brightness and
-              explore tooth shape. It demonstrates an interaction; it does not predict a clinical
-              outcome.
+              The smile configurator uses a sample model. Compare three presets, change brightness
+              and try different tooth shapes. This shows an interaction; it does not predict a
+              clinical result.
             </p>
           </div>
           <div className="page-split-body page-feature-grid">
@@ -197,9 +195,9 @@ export function PageExperience() {
         <section className="page-section" id="about" aria-labelledby="about-title">
           <h2 className="sm-caps" id="about-title">About this experience</h2>
           <p>
-            Smile Sanctuary is a portfolio demonstration of clear storytelling, real-time 3D and
-            accessible interaction design. The anatomy content is educational and must not be used
-            for diagnosis or treatment decisions. No patient data or photographs are collected.
+            Smile Sanctuary is a portfolio demo of clear storytelling, real-time 3D and accessible
+            interaction. The anatomy content is for learning only. Do not use it for diagnosis or
+            treatment. No patient data or photos are collected.
           </p>
         </section>
       </main>

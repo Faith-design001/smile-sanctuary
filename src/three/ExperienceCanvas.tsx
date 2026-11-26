@@ -102,7 +102,7 @@ function SceneContents() {
   const showTooth = !showSmile && !showDissection;
   const anatomy = experienceMode === 'anatomy';
 
-  // The Tooth of Light chapter and the Anatomy Lab are clinical views. The
+  // The anatomy chapters and the Anatomy Lab are clean views. The
   // botanical sanctuary is only authored for Arrival and the Botanical Lounge.
   const clinical = anatomy || (experienceMode === 'journey' && chapter >= 2);
   const showSanctuary = experienceMode === 'journey' && chapter <= 1;

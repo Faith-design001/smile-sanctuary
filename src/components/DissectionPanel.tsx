@@ -29,7 +29,7 @@ interface DissectionPanelProps {
   actions?: ReactNode;
 }
 
-/** Scroll-linked explanation and per-structure controls for the incisor dissection. */
+/** Scroll-linked explanation and per-structure controls for the first molar dissection. */
 export function DissectionPanel({ actions }: DissectionPanelProps) {
   const { stageId } = useDissectionStage();
   const stageIndex = Math.max(
@@ -55,7 +55,7 @@ export function DissectionPanel({ actions }: DissectionPanelProps) {
   return (
     <aside className="dissection-panel" aria-live="polite">
       <div className="dissection-panel-heading">
-        <p className="sm-caps">{stage.index} / Anatomy</p>
+        <p className="sm-caps">{stage.index} / Layers</p>
         <div className="dissection-progress" aria-hidden="true">
           {DISSECTION_STAGES.map((item, index) => (
             <span key={item.id} className={index <= stageIndex ? 'is-active' : undefined} />
@@ -66,7 +66,7 @@ export function DissectionPanel({ actions }: DissectionPanelProps) {
       <h2>{stage.title}</h2>
       <p className="dissection-subtitle">{stage.subtitle}</p>
       <p className="dissection-instruction sm-mono">
-        SCROLL DOWN TO OPEN · SCROLL UP TO CLOSE · CLICK A LAYER TO INSPECT
+        SCROLL DOWN TO OPEN LAYERS · SCROLL UP TO CLOSE · SELECT A LAYER TO READ MORE
       </p>
       <button
         type="button"
@@ -74,12 +74,12 @@ export function DissectionPanel({ actions }: DissectionPanelProps) {
         aria-pressed={freeLook}
         onClick={toggleFreeLook}
       >
-        {freeLook ? 'RETURN TO SCROLL CAMERA' : 'FREE LOOK / ORBIT'}
+        {freeLook ? 'RETURN TO SCROLL VIEW' : 'USE FREE LOOK'}
       </button>
 
       {structures.length > 0 && (
         <>
-          <div className="dissection-structures" role="group" aria-label="Anatomical structures">
+          <div className="dissection-structures" role="group" aria-label="Tooth layers">
             {structures.map((structure) => (
               <div key={structure.id} className="dissection-structure-row">
                 <button
@@ -110,15 +110,15 @@ export function DissectionPanel({ actions }: DissectionPanelProps) {
               <p>{activeStructure.description}</p>
               <dl>
                 <div>
-                  <dt>Function</dt>
+                  <dt>What it does</dt>
                   <dd>{activeStructure.function}</dd>
                 </div>
                 <div>
-                  <dt>Location</dt>
+                  <dt>Where it is</dt>
                   <dd>{activeStructure.location}</dd>
                 </div>
                 <div>
-                  <dt>Relationship</dt>
+                  <dt>Nearby structures</dt>
                   <dd>{activeStructure.relationship}</dd>
                 </div>
               </dl>
@@ -126,7 +126,7 @@ export function DissectionPanel({ actions }: DissectionPanelProps) {
           )}
 
           <button type="button" className="dissection-show-all" onClick={showAll}>
-            Show all structures
+            Show all layers
           </button>
         </>
       )}
@@ -134,7 +134,7 @@ export function DissectionPanel({ actions }: DissectionPanelProps) {
       {actions && <div className="dissection-actions">{actions}</div>}
 
       <p className="dissection-note sm-mono">
-        EDUCATIONAL ILLUSTRATION — NOT FOR DIAGNOSIS OR TREATMENT DECISIONS
+        EDUCATIONAL ILLUSTRATION ONLY · NOT FOR DIAGNOSIS OR TREATMENT
       </p>
     </aside>
   );

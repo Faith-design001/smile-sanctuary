@@ -25,13 +25,13 @@ export function TopBar({ chapter, onNavigate }: TopBarProps) {
         SMILE <span className="brand-light">SANCTUARY</span>
       </a>
 
-      <nav className="chapter-nav" aria-label="Sanctuary chapters">
+      <nav className="chapter-nav" aria-label="Chapters">
         {CHAPTERS.map((item, index) => (
           <button
             key={item.id}
             type="button"
             className="chapter-nav-button sm-mono"
-            aria-label={`Chapter ${index + 1}: ${item.title}`}
+            aria-label={`Go to chapter ${index + 1}: ${item.title}`}
             aria-current={chapter === index ? 'step' : undefined}
             onClick={() => onNavigate(index)}
           >
@@ -50,7 +50,7 @@ export function TopBar({ chapter, onNavigate }: TopBarProps) {
         >
           MOTION <span aria-hidden="true">{reducedMotion ? 'OFF' : 'ON'}</span>
           <span className="sr-only">
-            {reducedMotion ? 'Motion is reduced. Activate to enable motion.' : 'Motion is enabled. Activate to reduce motion.'}
+            {reducedMotion ? 'Activate to turn motion on.' : 'Activate to turn motion off.'}
           </span>
         </button>
         <ModeSwitcher />
