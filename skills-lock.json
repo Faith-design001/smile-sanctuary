@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "build-awwwards-quality-sites": {
+      "source": "MengTo/Skills",
+      "commit": "409b4d04c98559bbd9d3344260e3a0878df30d43",
+      "sourceType": "github",
+      "skillPath": "agent-skills/web-design/build-awwwards-quality-sites/SKILL.md",
+      "computedHash": "8a661b539323c08d28ece1b242de7285403469bfc0a09028f783cfc9338dcae6"
+    },
+    "mobbin-ui-research": {
+      "source": "ddruids/mobbin-skill",
+      "commit": "7d0810b4c7cde344eff8c65eaf233cbd76144fc3",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "be09820bcd1d82507c4ae59bc2a1a843c22937bdc4a5220d3d6abb6ebbceea55"
+    }
+  }
+}

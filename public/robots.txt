@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Smile Sanctuary is a portfolio experience. The PAGE mode is fully crawlable.

@@ -1,0 +1,57 @@
+{
+  "layout": "Chapter 05 drives the reversible dissection; chapter 06 is a short finished-view chapter.",
+  "viewport": [800, 535],
+  "bounds": {
+    "dissectionStart": 2290,
+    "dissectionEnd": 3147,
+    "summaryStart": 3682,
+    "dissectionSectionHeight": 1392,
+    "summarySectionHeight": 535
+  },
+  "checks": [
+    {
+      "sample": "assembled-start",
+      "scrollY": 2290,
+      "progress": 0,
+      "stageTitle": "Beyond the Surface",
+      "caption": "REAL-TIME 3D · SCROLL TO DISSECT / REASSEMBLE"
+    },
+    {
+      "sample": "exploded-end",
+      "scrollY": 3147,
+      "progress": 1,
+      "stageTitle": "Complete anatomical view",
+      "screenshot": "research/verification/latest-exploded.png"
+    },
+    {
+      "sample": "summary",
+      "scrollY": 3682,
+      "stageTitle": "Complete anatomical view",
+      "caption": "COMPLETE VIEW · SCROLL UP TO REASSEMBLE",
+      "action": "RESTART JOURNEY"
+    },
+    {
+      "sample": "reassembled",
+      "scrollY": 2290,
+      "progress": 0,
+      "stageTitle": "Beyond the Surface",
+      "screenshot": "research/verification/latest-assembled-after.png"
+    }
+  ],
+  "reassembly": {
+    "before": "research/verification/latest-assembled-before.png",
+    "after": "research/verification/latest-assembled-after.png",
+    "sha256": "AA1EB6A752EFE2335ABB78854CC39453EEA76EBE048B78F9F3C57F16773B06A6",
+    "identical": true
+  },
+  "ui": {
+    "activeDissectionPanels": 1,
+    "floatingAnatomyLabels": 0,
+    "freeLookOn": "true",
+    "freeLookOff": "false",
+    "selectedStructure": "Enamel"
+  },
+  "consoleErrors": 0,
+  "typecheck": "passed",
+  "build": "passed"
+}

@@ -1,0 +1,284 @@
+/* ==========================================================================
+   SMILE · DESIGN SYSTEM COMPONENTS
+   Patterns reconstructed from yinger.dev's computed styles and CSS rules.
+   Requires tokens.css.
+   ========================================================================== */
+
+/* ---------- Reset / base ------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--color-accent); color: var(--color-bg); }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Typography helpers ------------------------------------------- */
+.sm-mono {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.sm-caps {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.sm-measure { max-width: var(--measure); }
+
+/* Wordmark / graphic letters: variable-width display face.
+   --f-w drives width, --f-o drives optical size on the reference. */
+.sm-graphic {
+  font-family: var(--font-graphic);
+  font-variation-settings:
+    "wdth" calc(var(--f-w, 0) * 450 + 150),
+    "opsz" calc(var(--f-o, 0.75) * 56 + 4);
+}
+
+/* ---------- Inline link: two-sided underline sweep ----------------------- */
+.sm-link {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+@media (hover: hover) {
+  .sm-link::before,
+  .sm-link::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    margin-top: -0.5px;
+    background: var(--color-fg);
+    transform: scaleX(0);
+  }
+  .sm-link::before { transform-origin: 0 50%; }
+  .sm-link::after {
+    transform-origin: 100% 100%;
+    transition: transform var(--duration-sm) var(--ease-quint-out);
+  }
+  .sm-link:hover::after,
+  .sm-link:focus-visible::after {
+    opacity: 0;
+    transform: none;
+    transition-duration: 0s;
+  }
+  .sm-link:hover::before,
+  .sm-link:focus-visible::before {
+    transform: none;
+    transition: transform var(--duration-sm) var(--ease-quint-out);
+  }
+}
+
+/* ---------- Dashed pill / tag -------------------------------------------- */
+.sm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: var(--hairline) dashed var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums slashed-zero;
+  text-decoration: none;
+  transition: border-color 0s, border-style 0s, background-color 0s;
+}
+
+.sm-pill:hover,
+.sm-pill:focus-visible {
+  border-style: solid;
+  border-color: var(--color-line-strong);
+  background: rgb(var(--color-bg-rgb) / 0.6);
+  transition-duration: var(--duration-md);
+}
+
+/* ---------- Dot indicator ------------------------------------------------ */
+.sm-dot {
+  position: relative;
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  border: var(--hairline) solid var(--color-line-strong);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.sm-dot::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* ---------- Entrances ---------------------------------------------------- */
+@keyframes sm-enter {
+  from { opacity: 0; transform: scale(1.1); }
+  to { opacity: 1; transform: scale(1); }
+}
+.sm-enter {
+  transform-origin: 50% 50%;
+  animation: sm-enter var(--duration-md) var(--ease-quint-out) both;
+}
+
+@keyframes sm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.sm-fade-in {
+  animation: sm-fade-in var(--duration-sm) var(--ease-sine-in-out) var(--duration-state-3) both;
+}
+
+@keyframes sm-reveal {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.sm-reveal {
+  display: inline-block;
+  overflow: hidden;
+  animation: sm-reveal var(--duration-reveal) var(--ease-quint-out) both;
+}
+
+@keyframes sm-char {
+  from { transform: scaleY(0) scaleX(0.4); }
+  to { transform: scaleY(1) scaleX(1); }
+}
+.sm-char {
+  display: inline-block;
+  transform-origin: calc(var(--i, 0) * 10% + 25%) 100%;
+  will-change: transform;
+  animation: sm-char var(--duration-lg) var(--ease-quint-in-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes sm-lift {
+  from { transform: translateY(120%); }
+  to { transform: translateY(0); }
+}
+.sm-lift {
+  animation: sm-lift var(--duration-xs) var(--ease-quint-out) both;
+}
+
+/* ---------- Rolling numeric counter -------------------------------------- */
+.sm-digit-window {
+  display: inline-block;
+  overflow: hidden;
+  height: 1em;
+  vertical-align: bottom;
+}
+.sm-digit-track {
+  transform: translateY(calc((var(--digit, 0) + 1) * -100%));
+  transition: 2.3s transform var(--ease-quint-in-out);
+}
+.sm-digit {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+/* ---------- Loader bars -------------------------------------------------- */
+@keyframes sm-blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.sm-blink { animation: sm-blink 2s steps(2, jump-none) infinite; }
+
+@keyframes sm-bar {
+  0% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+.sm-loader {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--hairline) solid var(--color-line);
+  border-radius: var(--radius-md);
+  animation: sm-enter var(--duration-sm) var(--ease-quint-out) both;
+}
+.sm-loader > span {
+  width: 1rem;
+  height: 1.5rem;
+  border-radius: var(--radius-xs);
+  background: var(--color-fg);
+  animation: sm-bar var(--duration-sm) steps(2, jump-none) infinite alternate;
+  animation-delay: calc(var(--i, 0) * -0.1s - 0.2s);
+}
+
+/* ---------- Layout primitives -------------------------------------------- */
+.sm-shell {
+  width: var(--container-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-block: var(--space-4);
+}
+@media (min-width: 768px) {
+  .sm-shell { padding-block: var(--space-16); }
+}
+
+.sm-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.sm-scrim {
+  background-image: var(--color-scrim);
+}
+
+/* ---------- Reduced motion ---------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

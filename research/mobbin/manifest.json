@@ -1,0 +1,107 @@
+[
+  {
+    "file": "01-mouthwash-home.webp",
+    "title": "MOUTHWASH Studio — home section",
+    "category": "Dental / home",
+    "image_url": "https://mobbin.com/api/mcp/short/2kI7Z6EK",
+    "url": "https://mobbin.com/sites/sections/b4b8316a-4078-4df2-8ef2-f120903cd7d3?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "02-mouthwash-hero.webp",
+    "title": "MOUTHWASH Studio — hero section",
+    "category": "Hero",
+    "image_url": "https://mobbin.com/api/mcp/short/poBBR1Mg",
+    "url": "https://mobbin.com/sites/sections/0e035b6e-f0ab-416e-9ade-af96d4542658?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "03-mouthwash-services.webp",
+    "title": "MOUTHWASH Studio — services section",
+    "category": "Services",
+    "image_url": "https://mobbin.com/api/mcp/short/ZmyLVX4R",
+    "url": "https://mobbin.com/sites/sections/dfb02b97-cc7b-43ad-a124-7b9d59929239?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "04-mouthwash-services-2.webp",
+    "title": "MOUTHWASH Studio — services section 2",
+    "category": "Services",
+    "image_url": "https://mobbin.com/api/mcp/short/M6TUrZog",
+    "url": "https://mobbin.com/sites/sections/d542213f-ab4f-4da7-b063-fc572ec6963d?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "05-mouthwash-section.webp",
+    "title": "MOUTHWASH Studio — section",
+    "category": "General",
+    "image_url": "https://mobbin.com/api/mcp/short/ihC4tHnx",
+    "url": "https://mobbin.com/sites/sections/a3b81681-9bd4-45e0-9409-2621c08be754?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "06-mouthwash-section-2.webp",
+    "title": "MOUTHWASH Studio — section 2",
+    "category": "General",
+    "image_url": "https://mobbin.com/api/mcp/short/PPqTAKMB",
+    "url": "https://mobbin.com/sites/sections/448a4e6f-c7cf-4dc0-b6de-a2e375ebc761?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "07-patch-home.webp",
+    "title": "Patch — home section",
+    "category": "Health / home",
+    "image_url": "https://mobbin.com/api/mcp/short/UrgXRRNh",
+    "url": "https://mobbin.com/sites/sections/07c4ed44-77b5-432c-b087-ce16f7e9931d?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "08-ease-clinic-home.webp",
+    "title": "Ease — clinic home section",
+    "category": "Clinic / home",
+    "image_url": "https://mobbin.com/api/mcp/short/yop74CNj",
+    "url": "https://mobbin.com/sites/sections/6695790f-7142-4e99-86a9-2632963b795d?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "09-hims-clinic-hero.webp",
+    "title": "Hims — clinic hero",
+    "category": "Clinic / hero",
+    "image_url": "https://mobbin.com/api/mcp/short/366WXi6N",
+    "url": "https://mobbin.com/sites/sections/c879fcc6-d21c-4fdb-a16d-5d1c26123885?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "10-hims-hero.webp",
+    "title": "Hims — hero",
+    "category": "Health / hero",
+    "image_url": "https://mobbin.com/api/mcp/short/0l4dRM9J",
+    "url": "https://mobbin.com/sites/sections/2aac84d2-0606-4ed6-a558-71871c6ee181?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "11-lassie-services.webp",
+    "title": "Lassie — services section",
+    "category": "Services",
+    "image_url": "https://mobbin.com/api/mcp/short/EeWRrs6m",
+    "url": "https://mobbin.com/sites/sections/b8d17593-6d42-40f6-ac71-88c5f0b8a12c?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "12-amigo-clinic.webp",
+    "title": "Amigo — clinic section",
+    "category": "Clinic",
+    "image_url": "https://mobbin.com/api/mcp/short/uii0nPmO",
+    "url": "https://mobbin.com/sites/sections/dcd77131-0901-4971-929e-00773c34a5f3?utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "13-godaddy-appointments.webp",
+    "title": "GoDaddy — Appointments flow, screen 1",
+    "category": "Booking flow",
+    "image_url": "https://mobbin.com/api/mcp/short/kzEf1QLg",
+    "url": "https://mobbin.com/flows/b53b07b0-d58d-4c88-b5c2-30f4cba72d12?tab=screens&utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "14-godaddy-adding-booking.webp",
+    "title": "GoDaddy — Adding a booking, screen 1",
+    "category": "Booking flow",
+    "image_url": "https://mobbin.com/api/mcp/short/ASnRZOGA",
+    "url": "https://mobbin.com/flows/5c863b42-8d9f-4970-b146-19022d2fa9ee?tab=screens&utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  },
+  {
+    "file": "15-selfridges-appointment.webp",
+    "title": "Selfridges — Making an appointment, screen 1",
+    "category": "Booking flow",
+    "image_url": "https://mobbin.com/api/mcp/short/mDpWFhA9",
+    "url": "https://mobbin.com/flows/e5cf516c-6b42-4bb9-b0c2-291623dc0124?tab=screens&utm_source=other&utm_medium=ai-assistant&utm_source_platform=mcp"
+  }
+]

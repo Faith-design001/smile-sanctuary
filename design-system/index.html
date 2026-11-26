@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12130F">
+  <title>Smile · Design System</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    .demo { width: min(100%, 1200px); margin-inline: auto; padding: clamp(2rem, 6vw, 6rem) 5%; }
+    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .wordmark { display: flex; font-size: var(--step-5); line-height: .7; letter-spacing: -.05em; margin: clamp(2rem, 8vh, 6rem) 0 1rem; }
+    .wordmark span { color: var(--color-fg); }
+    .intro { max-width: 44ch; font-size: var(--step-2); line-height: 1.125; }
+    .rule { height: 1px; background: var(--color-line); margin: clamp(2rem, 6vw, 4rem) 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .card { border-top: 1px solid var(--color-line); padding-top: .75rem; }
+    .label { color: var(--color-fg); opacity: .55; }
+    .type-row { display: flex; align-items: baseline; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid var(--color-line); }
+    .type-row .tag { flex: 0 0 8rem; }
+    .swatch { display: flex; align-items: center; gap: .75rem; }
+    .chip { width: 2.5rem; height: 2.5rem; border: 1px solid var(--color-line); border-radius: 50%; }
+    .pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: var(--step-1); }
+    .meta { opacity: .8; }
+    .foot { margin-top: 4rem; opacity: .55; }
+    .motion-strip { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .motion-strip .sm-pill { transition: transform var(--duration-md) var(--ease-quint-out); }
+    .motion-strip .sm-pill:hover { transform: translateY(-4px); }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#content">Skip to content</a>
+
+  <div class="demo" id="content">
+    <div class="top sm-caps">
+      <span>Smile / Design System <span class="sm-dot" aria-hidden="true"></span></span>
+      <span>Extracted from yinger.dev · v1</span>
+    </div>
+
+    <div class="wordmark sm-graphic" aria-label="Smile" data-fw="0.5">
+      <span class="sm-char" style="--i:0">S</span><span class="sm-char" style="--i:1">M</span><span class="sm-char" style="--i:2">I</span><span class="sm-char" style="--i:3">L</span><span class="sm-char" style="--i:4">E</span>
+    </div>
+
+    <h1 class="intro">A quiet, editorial interface: warm off-white on near-black, one teal accent, monospaced metadata, and motion that feels mechanical.</h1>
+    <p class="sm-caps meta" style="margin-top:1.5rem">Page dimensions <span id="dims">0000</span> × <span id="height">0000</span> px</p>
+
+    <div class="rule"></div>
+
+    <div class="grid">
+      <section class="card">
+        <h2 class="sm-caps label">Type scale</h2>
+        <div id="typeScale" style="margin-top:1rem"></div>
+      </section>
+
+      <div>
+        <section class="card">
+          <h2 class="sm-caps label">Palette</h2>
+          <div style="display:grid;gap:.75rem;margin-top:1rem">
+            <div class="swatch"><span class="chip" style="background:#12130f"></span><span class="sm-mono">#12130F <span class="label">/ bg</span></span></div>
+            <div class="swatch"><span class="chip" style="background:#e4dfda"></span><span class="sm-mono">#E4DFDA <span class="label">/ fg</span></span></div>
+            <div class="swatch"><span class="chip" style="background:#2f9c95"></span><span class="sm-mono">#2F9C95 <span class="label">/ accent</span></span></div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:2rem">
+          <h2 class="sm-caps label">Fonts</h2>
+          <p style="margin:.75rem 0 0">Body <span class="sm-mono">font-body</span></p>
+          <p style="margin:.35rem 0 0">Data <span class="sm-mono font-body-digit">font-mono</span></p>
+          <p style="margin:.35rem 0 0">Graphic <span class="sm-graphic" style="font-size:var(--step-2)">font-graphic</span></p>
+        </section>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="grid">
+      <section class="card">
+        <h2 class="sm-caps label">Pills</h2>
+        <div class="pills" style="margin-top:1rem">
+          <a class="sm-pill" href="#content">Home</a>
+          <a class="sm-pill" href="#typeScale">Type</a>
+          <a class="sm-pill" href="#content">Book a call ↗</a>
+        </div>
+        <p class="sm-mono" style="margin-top:1rem"><span class="sm-dot" aria-hidden="true"></span> Active state</p>
+      </section>
+
+      <section class="card">
+        <h2 class="sm-caps label">Links</h2>
+        <div class="links" style="margin-top:1rem">
+          <a class="sm-link" href="#content">Hover me</a>
+          <a class="sm-link" href="#content">And me</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="sm-caps label">Loader</h2>
+        <div class="sm-loader" style="margin-top:1rem" aria-hidden="true">
+          <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+        </div>
+      </section>
+    </div>
+
+    <div class="rule"></div>
+
+    <section class="card">
+      <h2 class="sm-caps label">Motion vocabulary — hover each pill</h2>
+      <div class="motion-strip" style="margin-top:1rem">
+        <span class="sm-pill" style="--ease-quint-out">quint.out</span>
+        <span class="sm-pill" style="--ease-quint-in-out">quint.in.out</span>
+        <span class="sm-pill" style="--ease-quart-in-out">quart.in.out</span>
+        <span class="sm-pill" style="--ease-sine-in-out">sine.in.out</span>
+      </div>
+    </section>
+
+    <p class="foot sm-mono">Reference: yinger.dev · Tokens measured 2026-11-24 · Fonts require licensing.</p>
+  </div>
+
+  <script>
+    const steps = ['--step--2','--step--1','--step-0','--step-1','--step-2','--step-3','--step-4','--step-5'];
+    const host = document.getElementById('typeScale');
+    steps.forEach(step => {
+      const row = document.createElement('div');
+      row.className = 'type-row';
+      const tag = document.createElement('span');
+      tag.className = 'tag sm-mono';
+      tag.textContent = step.replace('--step-', 'step ');
+      const sample = document.createElement('span');
+      sample.textContent = 'Smile 0123';
+      sample.style.fontSize = `var(${step})`;
+      row.append(tag, sample);
+      host.append(row);
+    });
+    const dims = document.getElementById('dims');
+    const height = document.getElementById('height');
+    const measure = () => {
+      dims.textContent = String(innerWidth).padStart(4, '0');
+      height.textContent = String(innerHeight).padStart(4, '0');
+    };
+    measure();
+    addEventListener('resize', measure);
+  </script>
+</body>
+</html>

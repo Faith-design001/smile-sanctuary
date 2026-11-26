@@ -1,0 +1,77 @@
+/* ==========================================================================
+   SMILE · DESIGN SYSTEM TOKENS
+   Extracted from yinger.dev (Max Yinger) on 2026-11-24.
+   Values are measured from the live page's custom properties and computed
+   styles. Fonts on the reference are licensed; the stacks below fall back to
+   openly available alternatives. See README.md before shipping.
+   ========================================================================== */
+
+:root {
+  /* ---------- Color ------------------------------------------------------ */
+  --color-bg: #12130f;
+  --color-fg: #e4dfda;
+  --color-accent: #2f9c95;
+
+  --color-bg-rgb: 18 19 15;
+  --color-fg-rgb: 228 223 218;
+  --color-accent-rgb: 47 156 149;
+
+  --color-line: rgb(var(--color-fg-rgb) / 0.2);
+  --color-line-strong: rgb(var(--color-fg-rgb) / 1);
+  --color-surface: rgb(var(--color-bg-rgb) / 0.4);
+  --color-scrim: linear-gradient(
+    180deg,
+    rgb(var(--color-bg-rgb) / 0) 0%,
+    rgb(var(--color-bg-rgb) / 0) 60%,
+    rgb(var(--color-bg-rgb) / 1) 100%
+  );
+
+  /* ---------- Typefaces -------------------------------------------------- */
+  /* Reference: Arbeit Contrast / Arbeit Technik / Inline VF (all licensed). */
+  --font-body: "Arbeit Contrast", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Arbeit Technik", "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --font-graphic: "Inline VF", "Arial Narrow", "Helvetica Neue", sans-serif;
+
+  /* ---------- Fluid type scale (Utopia-style, vi units) ------------------ */
+  --step--2: clamp(0.4924rem, 0.4798rem + 0.0518vi, 0.5627rem);
+  --step--1: clamp(0.6564rem, 0.6314rem + 0.1026vi, 0.7956rem);
+  --step-0: clamp(0.875rem, 0.8301rem + 0.1843vi, 1.125rem);
+  --step-1: clamp(1.1664rem, 1.0901rem + 0.3129vi, 1.5908rem);
+  --step-2: clamp(1.5548rem, 1.43rem + 0.5121vi, 2.2493rem);
+  --step-3: clamp(2.0725rem, 1.8734rem + 0.817vi, 3.1805rem);
+  --step-4: clamp(2.7627rem, 2.4509rem + 1.279vi, 4.4973rem);
+  --step-5: clamp(3.6826rem, 3.2016rem + 1.9735vi, 6.3592rem);
+
+  /* ---------- Motion ----------------------------------------------------- */
+  --ease-quart-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-quint-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-quint-in-out: cubic-bezier(0.85, 0, 0.15, 1);
+  --ease-quint-out: cubic-bezier(0, 0.55, 0.45, 1);
+  --ease-sine-in-out: cubic-bezier(0.37, 0, 0.63, 1);
+
+  --duration-xs: 0.25s;
+  --duration-sm: 0.4s;
+  --duration-md: 0.5s;
+  --duration-lg: 0.7s;
+  --duration-reveal: 1s;
+  --duration-state-3: 1.6s;
+  --stagger: 0.06s;
+
+  /* ---------- Space (4px base) ------------------------------------------- */
+  --space-1: 0.25rem; /* 4px  */
+  --space-2: 0.5rem;  /* 8px  */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem;    /* 16px */
+  --space-8: 2rem;    /* 32px */
+  --space-16: 4rem;   /* 64px */
+
+  --container-width: 91.6667%; /* w-11/12 */
+  --measure: 25ch;
+
+  /* ---------- Radii & lines ---------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 9999px;
+  --hairline: 0.666667px;
+}
